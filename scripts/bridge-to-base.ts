@@ -2,7 +2,7 @@ import { Keyring } from "@polkadot/api";
 import { parseUnits, getAddress, http } from "viem";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
-import { Client, testnetConfig } from "./index";
+import { Client, testnetConfig } from "../src/index";
 
 async function main() {
   const argv = await yargs(hideBin(process.argv))

@@ -2,7 +2,7 @@ import { parseUnits, http, createWalletClient } from "viem";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import { privateKeyToAccount } from "viem/accounts";
-import { Client, testnetConfig } from "./index";
+import { Client, testnetConfig } from "../src/index";
 import { decodeAddress } from "@polkadot/util-crypto";
 
 const config = testnetConfig();

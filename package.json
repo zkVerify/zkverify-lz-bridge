@@ -1,20 +1,33 @@
 {
   "name": "zkverify-lz-bridge",
   "version": "0.1.0",
-  "description": "",
+  "description": "A library to build Substrate extrinsics and EVM transactions to bridge from zkVerify to Base and viceversa",
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "scripts": {
-    "build": "tsc"
+    "clean": "rm -rf dist",
+    "build": "npm run clean && npm run build:commonjs && npm run build:esm && npm run build:types",
+    "build:commonjs": "tsc -p tsconfig.commonjs.json",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:types": "tsc -p tsconfig.types.json"
   },
-  "main": "dist/cjs/index.js",
-  "module": "dist/index.js",
-  "type": "module",
+  "main": "dist/commonjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
   "exports": {
-    ".": "./dist/index.js"
+    ".": {
+      "import": "./dist/esm/index.js",
+      "default": "./dist/commonjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./types/*": {
+      "types": "./dist/types/*.d.ts"
+    }
   },
   "files": [
-    "dist/",
+    "dist/commonjs",
+    "dist/esm",
+    "dist/types",
     "README.md",
     "LICENSE"
   ],
